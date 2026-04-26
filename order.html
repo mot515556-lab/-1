@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projexa - اطلب مشروعك</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط خاصة بصفحة الطلب */
+        .order-wrapper {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--white) 0%, var(--secondary) 100%);
+            min-height: 80vh;
+        }
+        .order-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            max-width: 650px;
+            margin: 0 auto;
+            border: 1px solid rgba(108, 93, 211, 0.1);
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 900;
+            color: var(--dark);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            background: #F9FAFB;
+            outline: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(108, 93, 211, 0.1);
+        }
+        .order-summary {
+            background: #F8F8FD;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px dashed var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-new">
+        <div class="container header-flex">
+            <a href="index.html" class="logo">Projexa</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="projects.html">المشاريع</a></li>
+                <li><a href="order.html" class="active">اطلب مشروع</a></li>
+            </ul>
+            <a href="admin.html" class="btn-primary">لوحة التحكم</a>
+        </div>
+    </nav>
+
+    <div class="order-wrapper">
+        <div class="container">
+            <div class="order-card">
+                <h2 class="form-title">إتمام <span>طلبك</span></h2>
+                
+                <div class="order-summary" id="selectedProjectInfo">
+                    <p style="text-align: center; color: var(--gray);">يرجى ملء البيانات التالية لتأكيد طلبك</p>
+                </div>
+
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" class="form-control" placeholder="أدخل اسمك بالكامل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الواتساب</label>
+                        <input type="tel" class="form-control" placeholder="01xxxxxxxxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>التخصص / الكلية</label>
+                        <select class="form-control">
+                            <option>هندسة</option>
+                            <option>حاسبات ومعلومات</option>
+                            <option>تجارة</option>
+                            <option>تخصص آخر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تفاصيل إضافية (اختياري)</label>
+                        <textarea class="form-control" rows="4" placeholder="اكتب أي ملاحظات أو تعديلات مطلوبة..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 16px; font-size: 1.1rem; margin-top: 10px;">إرسال الطلب الآن</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 Projexa. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  <!-- Chat Bot -->
+    <div class="chat-bot" id="chatBot">
+        <button class="chat-toggle" onclick="toggleChat()">💬</button>
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <h3>مساعد Projexa</h3>
+                <button onclick="toggleChat()" class="close-btn">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()" class="btn-primary">إرسال</button>
+</div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+<ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">عن المنصة</a></li> <li><a href="projects.html">المشاريع</a></li>
+    <li><a href="team.html">فريق العمل</a></li>
+</ul>

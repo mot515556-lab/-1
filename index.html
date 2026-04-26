@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projexa - الرئيسية</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar-new">
+        <div class="container header-flex">
+            <a href="index.html" class="logo">Projexa</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="projects.html">المشاريع</a></li>
+                <li><a href="order.html">اطلب مشروع</a></li>
+            </ul>
+               <div style="display: flex; gap: 10px; align-items: center;">
+        <a href="about.html" class="btn-primary">عن المنصة ؟</a>
+        <a href="admin.html" class="btn-primary">لوحة التحكم</a>
+            <a href="admin.html" class="btn-primary">تسجيل الدخول</a>
+         
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-flex">
+            <div class="hero-content">
+                <h1 class="hero-title">ابحث عن مشروعك <br><span>الأكاديمي</span> المثالي</h1>
+                <p style="color: #6B7280; margin-bottom: 2rem; max-width: 500px;">تصفح آلاف المشاريع الجاهزة والمميزة لدعم مسيرتك التعليمية بأفضل جودة.</p>
+                <a href="projects.html" class="btn-primary">تصفح المشاريع الآن</a>
+            </div>
+            <div class="hero-img">
+                <img src="https://via.placeholder.com/500x350/6C5DD3/FFFFFF?text=Projexa+Platform" style="width:100%; border-radius:20px; box-shadow: var(--shadow);">
+            </div>
+        </div>
+     
+   
+    </header>
+
+    <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث عن اسم المشروع...">
+    <select id="collegeFilter" onchange="displayProjects(this.value)">
+        <option value="الكل">كل الكليات</option>
+        <option value="هندسة">كلية الهندسة</option>
+        <option value="حاسبات">كلية الحاسبات</option>
+        <option value="تجارة">كلية التجارة</option>
+    </select>
+    <button class="btn-primary">بحث</button>
+    
+</div>
+
+<div class="grid" id="featuredProjects"></div>
+
+    <!-- Chat Bot -->
+    <div class="chat-bot" id="chatBot">
+        <button class="chat-toggle" onclick="toggleChat()">💬</button>
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <h3>مساعد Projexa</h3>
+                <button onclick="toggleChat()" class="close-btn">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()" class="btn-primary">إرسال</button>
+</div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+<section class="container" style="text-align: center; padding: 60px 0;">
+    <div style="background: var(--secondary); padding: 40px; border-radius: 30px; border: 2px dashed var(--primary);">
+        <h2 style="margin-bottom: 15px; font-weight: 900;">تعرف على <span>عقول</span> Projexa</h2>
+        <p style="color: var(--gray); margin-bottom: 25px;">فريق من المبدعين والمهندسين يعملون لتوفير أفضل المشاريع لك.</p>
+        <div style="text-align: center; margin-top: 30px;">
+    <a href="team.html" class="btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">مشاهدة فريق العمل</a>
+</div>

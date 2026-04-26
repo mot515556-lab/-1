@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projexa - استعرض المشاريع</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط إضافية خاصة بصفحة المشاريع لتعزيز المظهر */
+        .page-header {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--white) 0%, var(--secondary) 100%);
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .filter-section {
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-new">
+        <div class="container header-flex">
+            <a href="index.html" class="logo">Projexa</a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="projects.html" class="active">المشاريع</a></li>
+                <li><a href="order.html">اطلب مشروع</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="admin.html" class="btn-primary">لوحة التحكم</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="hero-title">استكشف <span>مشاريعنا</span> الأكاديمية</h1>
+            <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">تصفح قائمة المشاريع المتاحة، اختر ما يناسب تخصصك، وابدأ فوراً.</p>
+        </div>
+    </header>
+
+     </div>
+<div class="filter-section" style="text-align: center; margin-bottom: 30px;">
+    <button class="filter-btn active" onclick="filterByCollege('الكل')">الكل</button>
+    <button class="filter-btn" onclick="filterByCollege('هندسة')">كلية الهندسة</button>
+    <button class="filter-btn" onclick="filterByCollege('حاسبات')">كلية الحاسبات</button>
+    <button class="filter-btn" onclick="filterByCollege('تجارة')">كلية التجارة</button>
+    <button class="filter-btn" onclick="filterByCollege('أخرى')">أخرى</button>
+</div>
+
+<div class="grid" id="projectsContainer">
+    </div>
+        <section class="grid" id="projectsContainer">
+            <div class="card">
+                <div class="card-img">🏥</div>
+                <div class="card-body">
+                    <span class="card-tag">كلية الهندسة</span>
+                    <h3 class="card-title">نظام إدارة العيادات الذكي</h3>
+                    <p class="card-price">750 EGP</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <a href="order.html" class="btn-primary" style="flex: 1; text-align: center; font-size: 0.9rem;">شراء الآن</a>
+                        <button class="btn-primary" style="background: var(--secondary); color: var(--primary); flex: 1; font-size: 0.9rem;">تفاصيل</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">📊</div>
+                <div class="card-body">
+                    <span class="card-tag">نظم المعلومات</span>
+                    <h3 class="card-title">منصة تجارة إلكترونية</h3>
+                    <p class="card-price">900 EGP</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <a href="order.html" class="btn-primary" style="flex: 1; text-align: center; font-size: 0.9rem;">شراء الآن</a>
+                        <button class="btn-primary" style="background: var(--secondary); color: var(--primary); flex: 1; font-size: 0.9rem;">تفاصيل</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+<!-- Chat Bot -->
+    <div class="chat-bot" id="chatBot">
+        <button class="chat-toggle" onclick="toggleChat()">💬</button>
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <h3>مساعد Projexa</h3>
+                <button onclick="toggleChat()" class="close-btn">✕</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()" class="btn-primary">إرسال</button>
+</div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+<ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">عن المنصة</a></li> <li><a href="projects.html">المشاريع</a></li>
+    <li><a href="team.html">فريق العمل</a></li>
+</ul>
