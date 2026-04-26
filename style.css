@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+:root {
+    --primary: #6C5DD3;       /* البنفسجي الأساسي من التصميم */
+    --primary-light: #8E81E3;
+    --secondary: #F0EEFF;
+    --accent: #4FD1C5;
+    --dark: #1F2937;
+    --gray: #6B7280;
+    --bg: #F9FAFB;
+    --white: #FFFFFF;
+    --shadow: 0 10px 15px -3px rgba(108, 93, 211, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+body { background-color: var(--bg); color: var(--dark); direction: rtl; line-height: 1.6; }
+
+/* Navbar */
+.navbar-new { background: var(--white); padding: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.header-flex { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--gray); font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); }
+
+/* Buttons */
+.btn-primary { background: var(--primary); color: white; padding: 0.6rem 1.5rem; border-radius: 10px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; display: inline-block; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+/* Hero Section */
+.hero { padding: 5rem 0; background: linear-gradient(135deg, #fff 50%, var(--secondary) 100%); }
+.hero-flex { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.hero-title { font-size: 3rem; font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem; }
+.hero-title span { color: var(--primary); }
+
+/* Search Box */
+.search-box { background: white; padding: 1.5rem; border-radius: 20px; box-shadow: var(--shadow); display: flex; gap: 1rem; margin-top: -3rem; position: relative; z-index: 10; }
+.search-box input, .search-box select { flex: 1; padding: 0.8rem; border: 1px solid #E5E7EB; border-radius: 10px; outline: none; }
+
+/* Project Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; padding: 4rem 0; }
+.card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #F3F4F6; transition: 0.3s; }
+.card:hover { transform: translateY(-10px); box-shadow: var(--shadow); }
+.card-img { height: 200px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+.card-body { padding: 1.5rem; }
+.card-tag { font-size: 0.8rem; color: var(--primary); font-weight: 700; background: var(--secondary); padding: 0.2rem 0.8rem; border-radius: 5px; }
+.card-price { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-top: 10px; }
+
+/* Footer */
+.footer { background: #111827; color: white; padding: 4rem 0 2rem; margin-top: 4rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+.chat-bot { position: fixed; bottom: 30px; left: 30px; z-index: 1000; }
+.chat-toggle { 
+    background: var(--primary); width: 60px; height: 60px; border-radius: 50%; 
+    border: none; font-size: 25px; cursor: pointer; box-shadow: var(--shadow); 
+}
+.chat-window { 
+    width: 300px; height: 400px; background: white; position: absolute; bottom: 80px; left: 0;
+    border-radius: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+}
+.chat-header { background: var(--primary); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; }
+.chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.message { padding: 10px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; }
+.user-message { background: var(--secondary); color: var(--primary); align-self: flex-end; }
+.bot-message { background: #f1f1f1; align-self: flex-start; }
+.chat-input { padding: 10px; display: flex; gap: 5px; border-top: 1px solid #eee; }
+.chat-input input { flex: 1; border: none; outline: none; }
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    height: 300px;
+    overflow-y: auto;
+    gap: 10px;
+}
+
+.user-message {
+    border-bottom-right-radius: 2px !important;
+}
+
+.bot-message {
+    border-bottom-left-radius: 2px !important;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-btn {
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary);
+    margin: 5px;
+    padding: 8px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* --- أنماط خاصة بصفحة فريق العمل (Team Page) --- */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 50px 0;
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(108, 93, 211, 0.1);
+    position: relative;
+}
+
+/* تنسيقات إضافية لصفحة الفريق */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(108, 93, 211, 0.05);
+}
+
+.team-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 30px rgba(108, 93, 211, 0.1);
+}
+
+.member-avatar {
+    width: 110px;
+    height: 110px;
+    background: var(--secondary);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    border: 4px solid var(--white);
+}
+
+.member-info h3 { margin-bottom: 5px; font-weight: 800; }
+.member-info span { color: var(--primary); font-weight: 700; margin-bottom: 15px; display: block; }
+.member-bio { color: var(--gray); font-size: 0.9rem; margin-bottom: 20px; }
+
+.social-links { display: flex; justify-content: center; gap: 10px; }
+.social-icon {
+    width: 40px; height: 40px; background: var(--secondary); 
+    border-radius: 12px; display: flex; align-items: center; 
+    justify-content: center; text-decoration: none; transition: 0.3s;
+}
+.social-icon:hover { background: var(--primary); color: white; }
